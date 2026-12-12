@@ -1,0 +1,14 @@
+[project]
+name = "10s-comfy-nodes-offline"
+description = "Offline-ready, memory-guarded repackaging of 10S-Comfy-nodes with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.9.8"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/10s-comfy-nodes-offline"
+Upstream = "https://github.com/TenStrip/10S-Comfy-nodes.git"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "10S-Comfy-nodes (Offline)"
+Icon = ""

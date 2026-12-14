@@ -1,4 +1,4 @@
-# 10S-Comfy-nodes · 接线图册
+# 10S Comfy Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `LatentMotionRetime`　·　菜单 `10S Nodes/Latents`
 
-```mermaid
-flowchart LR
-    N["Latent Motion Retime"]
-    A["latent · LATENT"] -->|必填| N
-    B["source_fps · FLOAT<br/>target_fps · FLOAT<br/>strength · FLOAT<br/>manual_scale · FLOAT"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![⏱️ Latent Motion Retime · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,17 +38,7 @@ flowchart LR
 
 工作流标识 `LatentMotionSharpener`　·　菜单 `10S Nodes/Latents`
 
-```mermaid
-flowchart LR
-    N["Latent Motion Sharpener"]
-    A["latent · LATENT"] -->|必填| N
-    B["base_sharpen · FLOAT<br/>motion_sharpen · FLOAT<br/>motion_thresh · FLOAT<br/>temporal_smooth_mask · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![⚡ Latent Motion Sharpener · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,17 +55,7 @@ flowchart LR
 
 工作流标识 `LatentTemporalUpsampler`　·　菜单 `10S Nodes/Latents`
 
-```mermaid
-flowchart LR
-    N["Latent Temporal Upsampler"]
-    A["latent · LATENT<br/>source_fps · FLOAT<br/>target_fps · FLOAT"] -->|必填| N
-    B["interp_mode · COMBO<br/>auto_retime · BOOLEAN<br/>motion_scale · FLOAT<br/>spatial_sharpen · FLOAT<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎞️ Latent Temporal Upsampler · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -106,17 +76,7 @@ flowchart LR
 
 工作流标识 `AudioLatentStretch`　·　菜单 `10S Nodes/Latents`
 
-```mermaid
-flowchart LR
-    N["Audio Latent Stretch"]
-    A["audio_latent · LATENT<br/>source_fps · FLOAT<br/>target_fps · FLOAT"] -->|必填| N
-    B["interp_mode · COMBO"] -->|可选| N
-    N -->|输出| Z["audio_latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎵 Audio Latent Stretch · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,17 +92,7 @@ flowchart LR
 
 工作流标识 `LatentTemporalInpainter`　·　菜单 `10S Nodes/Latents`
 
-```mermaid
-flowchart LR
-    N["Latent Temporal Inpainter"]
-    A["latent · LATENT"] -->|必填| N
-    B["anchor_sigma · FLOAT<br/>ghost_sigma · FLOAT<br/>score_gamma · FLOAT<br/>anchor_blend · FLOAT<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![👻 Latent Temporal Inpainter · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,17 +111,7 @@ flowchart LR
 
 工作流标识 `LatentCrossFadeAutoConcat`　·　菜单 `10S Nodes/Latents`
 
-```mermaid
-flowchart LR
-    N["Latent Cross Fade Auto Concat"]
-    A["frames_0 · LATENT<br/>frames_1 · LATENT"] -->|必填| N
-    B["match_spatial · BOOLEAN<br/>interpolate_mode · COMBO<br/>cross_fade_frames · INT<br/>fade_curve · COMBO"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔀 Latent Cross Fade Auto Concat · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -189,17 +129,7 @@ flowchart LR
 
 工作流标识 `LTXLoraStackAV`　·　菜单 `10S Nodes/LoRA`
 
-```mermaid
-flowchart LR
-    N["LTX LoRA Stack (AV)"]
-    A["model · MODEL<br/>num_loras · INT"] -->|必填| N
-    B["lora_1 · COMBO<br/>strength_1 · FLOAT<br/>audio_weight_1 · FLOAT<br/>video_weight_1 · FLOAT<br/>另有 44 项"] -->|可选| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎚️ LTX LoRA Stack (AV) · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -261,13 +191,7 @@ flowchart LR
 
 工作流标识 `EchoDMDSampler`　·　菜单 `10S Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["Echo DMD Sampler"]
-    N -->|输出| Z["sampler · SAMPLER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌀 Echo DMD Sampler · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -279,15 +203,7 @@ flowchart LR
 
 工作流标识 `EchoDMDSigmaRemap`　·　菜单 `10S Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["Echo DMD Sigma Remap"]
-    A["sigmas · SIGMAS<br/>method · COMBO"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌀 Echo DMD Sigma Remap · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -301,15 +217,7 @@ flowchart LR
 
 工作流标识 `EchoDMDSigmas`　·　菜单 `10S Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["Echo DMD Sigmas"]
-    A["preset · COMBO<br/>custom_sigmas · STRING"] -->|必填| N
-    N -->|输出| Z["sigmas · SIGMAS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🌀 Echo DMD Sigmas · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

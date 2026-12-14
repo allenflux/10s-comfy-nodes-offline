@@ -1,4 +1,4 @@
-# 10S-Comfy-nodes · 接线图册
+# 10S Comfy Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)
 
@@ -13,17 +13,7 @@
 
 工作流标识 `LTX2STGGuider`　·　菜单 `10S Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["STG Guider"]
-    A["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>sigmas · SIGMAS<br/>另有 3 项"] -->|必填| N
-    B["cfg_mode · COMBO<br/>cfg_min · FLOAT<br/>cfg_max · FLOAT<br/>stg_mode · COMBO<br/>另有 8 项"] -->|可选| N
-    N -->|输出| Z["GUIDER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎯 STG Guider · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -54,17 +44,7 @@ flowchart LR
 
 工作流标识 `LTXTiledSampler`　·　菜单 `10S Nodes/Sampling`
 
-```mermaid
-flowchart LR
-    N["LTX Tiled Sampler"]
-    A["noise · NOISE<br/>guider · GUIDER<br/>sampler · SAMPLER<br/>sigmas · SIGMAS<br/>另有 1 项"] -->|必填| N
-    B["bypass_tiling · BOOLEAN<br/>tile_axis · COMBO<br/>n_tiles · INT<br/>tile_overlap · INT<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["output · LATENT<br/>denoised_output · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎲 LTX Tiled Sampler · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

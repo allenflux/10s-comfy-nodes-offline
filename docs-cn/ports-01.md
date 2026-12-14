@@ -1,4 +1,4 @@
-# 10S-Comfy-nodes · 接线图册
+# 10S Comfy Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `LTXCalibratorFlush`　·　菜单 `10S Nodes/Calibration`
 
-```mermaid
-flowchart LR
-    N["LTX Calibrator Flush"]
-    A["latent · LATENT<br/>output_path · STRING"] -->|必填| N
-    B["clear_after_flush · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["latent · LATENT<br/>report · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![💾 LTX Calibrator Flush · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,17 +37,7 @@ flowchart LR
 
 工作流标识 `LTXActivationCalibrator`　·　菜单 `10S Nodes/Calibration`
 
-```mermaid
-flowchart LR
-    N["LTX Activation Calibrator"]
-    A["model · MODEL<br/>output_path · STRING<br/>condition_label · STRING"] -->|必填| N
-    B["target_filter · STRING<br/>exclude_filter · STRING<br/>reset · BOOLEAN<br/>max_targets · INT"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>report · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![📊 LTX Activation Calibrator · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,17 +57,7 @@ flowchart LR
 
 工作流标识 `LTXActionAmplifier`　·　菜单 `10S Nodes/Conditioning`
 
-```mermaid
-flowchart LR
-    N["LTX Action Amplifier"]
-    A["model · MODEL<br/>clip · CLIP<br/>positive · CONDITIONING<br/>amplification_strength · FLOAT"] -->|必填| N
-    B["action_vocabulary_text · STRING<br/>scale_ceiling · FLOAT<br/>auto_threshold · COMBO<br/>similarity_threshold · FLOAT<br/>另有 5 项"] -->|可选| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![💨 LTX Action Amplifier · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -112,15 +82,7 @@ flowchart LR
 
 工作流标识 `LTXReferenceProbe`　·　菜单 `10S Nodes/Debug`
 
-```mermaid
-flowchart LR
-    N["LTX Reference Probe"]
-    A["model · MODEL"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>report · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔎 LTX Reference Probe · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -134,17 +96,7 @@ flowchart LR
 
 工作流标识 `ModelForwardProbe`　·　菜单 `10S Nodes/Debug`
 
-```mermaid
-flowchart LR
-    N["Model Forward Probe"]
-    A["model · MODEL"] -->|必填| N
-    B["kwargs_to_check · STRING<br/>substring_search · STRING<br/>max_depth · INT"] -->|可选| N
-    N -->|输出| Z["model · MODEL<br/>report · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔬 Model Forward Probe · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,17 +113,7 @@ flowchart LR
 
 工作流标识 `LTXLikenessCrop`　·　菜单 `10S Nodes/Identity`
 
-```mermaid
-flowchart LR
-    N["LTX Likeness Crop"]
-    A["latent · LATENT"] -->|必填| N
-    B["reference_info · REFERENCE_INFO<br/>debug · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![✂ LTX Likeness Crop · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -186,17 +128,7 @@ flowchart LR
 
 工作流标识 `LTXLikenessAnchor`　·　菜单 `10S Nodes/Identity`
 
-```mermaid
-flowchart LR
-    N["LTX Likeness Anchor"]
-    A["model · MODEL<br/>strength · FLOAT"] -->|必填| N
-    B["reference_info · REFERENCE_INFO<br/>reference_source · COMBO<br/>frame_0_bbox · STRING<br/>similarity_threshold · FLOAT<br/>另有 11 项"] -->|可选| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎭 LTX Likeness Anchor · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -225,17 +157,7 @@ flowchart LR
 
 工作流标识 `LTXLatentAnchor`　·　菜单 `10S Nodes/Identity`
 
-```mermaid
-flowchart LR
-    N["LTX Latent Anchor"]
-    A["model · MODEL"] -->|必填| N
-    B["sigmas · SIGMAS<br/>strength · FLOAT<br/>cache_at_step · INT<br/>similarity_threshold · FLOAT<br/>另有 10 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎯 LTX Latent Anchor · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -262,17 +184,7 @@ flowchart LR
 
 工作流标识 `LTXLatentAnchorAware`　·　菜单 `10S Nodes/Identity`
 
-```mermaid
-flowchart LR
-    N["LTX Latent Anchor Aware"]
-    A["model · MODEL"] -->|必填| N
-    B["reference_image · IMAGE<br/>vae · VAE<br/>energy_latent · LATENT<br/>sigmas · SIGMAS<br/>另有 14 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🎯 LTX Latent Anchor Aware · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -303,17 +215,7 @@ flowchart LR
 
 工作流标识 `LTXTextAttentionAmplifier`　·　菜单 `10S Nodes/Identity`
 
-```mermaid
-flowchart LR
-    N["LTX Text Attention Amplifier"]
-    A["model · MODEL"] -->|必填| N
-    B["text_amplification · FLOAT<br/>spatial_focus · FLOAT<br/>block_index_filter · STRING<br/>bypass · BOOLEAN<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["model · MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![🔊 LTX Text Attention Amplifier · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
